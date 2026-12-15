@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: filmabro-backend
+
+  # Lee tambien el archivo .env de la carpeta del proyecto (si existe).
+  # Ahi esta FILMABRO_JWT_SECRET. .env esta en .gitignore: no se sube.
+  config:
+    import: "optional:file:.env[.properties]"
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/filmabro_backend
+    username: jordimm86hotmail.com
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8080
+
+# Clave secreta con la que el backend FIRMA los tokens (JWT).
+# NO se escribe aqui: se lee de la variable de entorno FILMABRO_JWT_SECRET
+# (se pone en IntelliJ: Run > Edit Configurations > Environment variables).
+# Asi la clave nunca acaba en git ni en GitHub.
+filmabro:
+  jwt:
+    secret: ${FILMABRO_JWT_SECRET}
+    days-valid: 7
+logging:
+  level:
+    org.springframework.security: DEBUG
