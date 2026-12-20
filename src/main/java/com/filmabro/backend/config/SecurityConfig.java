@@ -38,6 +38,10 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/auth/register", "/auth/login").permitAll()
                 // Ver misiones (lista y detalle) es público: la app las
                 // enseña en Inicio y en el mapa sin pedir contraseña.
+                // El chat NO es publico. Va ANTES de la regla de abajo porque
+                // Spring mira las reglas en orden y "/missions/**" tambien
+                // encajaria con "/missions/{id}/messages".
+                .requestMatchers("/missions/*/messages").authenticated()
                 .requestMatchers(HttpMethod.GET, "/missions", "/missions/**").permitAll()
                 // Perfil publico (nombre) de un usuario: sin email ni nada privado.
                 .requestMatchers(HttpMethod.GET, "/users/*").permitAll()
