@@ -3,3 +3,6 @@ target/
 *.iml
 .DS_Store
 .env
+
+# Fotos subidas por la app (no van a git)
+uploads/
