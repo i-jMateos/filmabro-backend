@@ -33,6 +33,10 @@ public class Message {
     @Column(nullable = false)
     private Instant createdAt;
 
+    // Si el mensaje es una foto: su direccion para descargarla
+    // ("/files/<id>.jpg"). null en los mensajes de solo texto.
+    private String imageUrl;
+
     // Constructor vacio para Hibernate.
     protected Message() {
     }
@@ -49,4 +53,6 @@ public class Message {
     public UUID getSenderId() { return senderId; }
     public String getText() { return text; }
     public Instant getCreatedAt() { return createdAt; }
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 }

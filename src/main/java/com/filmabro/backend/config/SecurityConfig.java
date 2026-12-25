@@ -45,6 +45,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/missions", "/missions/**").permitAll()
                 // Perfil publico (nombre) de un usuario: sin email ni nada privado.
                 .requestMatchers(HttpMethod.GET, "/users/*").permitAll()
+                // Fotos del chat: publicas, pero con nombre UUID imposible de adivinar.
+                .requestMatchers(HttpMethod.GET, "/files/*").permitAll()
                 // Crear, aceptar, empezar, terminar, confirmar y cancelar
                 // ya NO son publicos: caen en "anyRequest().authenticated()"
                 // y necesitan token. Asi el backend sabe quien eres.
